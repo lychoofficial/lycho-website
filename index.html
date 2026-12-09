@@ -59,26 +59,32 @@
   <div class="contact2">
     <div class="c-intro"><p class="label">Scene 05 — Contact</p><h2>Let's build something great.</h2><p class="sub">Three quick questions. That's it.</p>
       <ol class="c-steps"><li><b>01</b>Answer three questions</li><li><b>02</b>We review your project</li><li><b>03</b>Our team contacts you by email</li></ol></div>
-    <form id="contactForm" class="form f3 f4" data-endpoint="https://formsubmit.co/ajax/lycho.official@gmail.com" novalidate>
-      <div class="steps-top"><span class="stp" id="stpLabel">Step 1 of 3</span><div class="bar"><i id="barFill"></i></div></div>
-      <div class="viewport">
-        <div class="step active" data-step="1"><h3 class="qt"><b>1</b>What do you need?</h3><div class="opts">
-          <label class="opt"><input type="radio" name="need" value="Website"><span>Website</span></label>
-          <label class="opt"><input type="radio" name="need" value="AI application"><span>AI application</span></label>
-          <label class="opt"><input type="radio" name="need" value="Redesign"><span>Redesign</span></label>
-          <label class="opt"><input type="radio" name="need" value="Automation"><span>Automation</span></label>
-          <label class="opt"><input type="radio" name="need" value="Something else"><span>Something else</span></label></div></div>
-        <div class="step" data-step="2"><h3 class="qt"><b>2</b>How big is the project?</h3><div class="opts">
-          <label class="opt"><input type="radio" name="size" value="Small"><span>Small</span></label>
-          <label class="opt"><input type="radio" name="size" value="Medium"><span>Medium</span></label>
-          <label class="opt"><input type="radio" name="size" value="Large"><span>Large</span></label></div></div>
-        <div class="step" data-step="3"><h3 class="qt"><b>3</b>What's your business email?</h3><p class="recap" id="recap"></p>
-          <input class="em" id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
-          <button class="btn btn-primary" type="submit">Let's talk</button></div>
-      </div>
-      <button type="button" class="stepback" id="stepBack" hidden>← Back</button>
+    <form action="https://formsubmit.co/lycho.official@gmail.com" method="POST" class="form">
+      <input type="hidden" name="_subject" value="New Project Enquiry">
+      <input type="hidden" name="_captcha" value="false">
+      <label>What do you need?
+        <select name="need" required>
+          <option value="">Select...</option>
+          <option value="Website">Website</option>
+          <option value="AI application">AI application</option>
+          <option value="Redesign">Redesign</option>
+          <option value="Automation">Automation</option>
+          <option value="Something else">Something else</option>
+        </select>
+      </label>
+      <label>How big is the project?
+        <select name="size" required>
+          <option value="">Select...</option>
+          <option value="Small">Small</option>
+          <option value="Medium">Medium</option>
+          <option value="Large">Large</option>
+        </select>
+      </label>
+      <label>Business email
+        <input type="email" name="email" placeholder="you@company.com" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Let's talk</button>
       <p class="consent note">By sending this you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
-      <p id="formNote" class="note" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>

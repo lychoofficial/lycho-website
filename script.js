@@ -114,6 +114,7 @@ document.querySelectorAll(".card[data-problem]").forEach((c) => {
 });
 // 3D rocket launch, blast and confirmation
 const thanks = document.getElementById("thanks");
+if (form) {
 const steps = [...form.querySelectorAll(".step")], fill = document.getElementById("barFill"), lbl = document.getElementById("stpLabel");
 const back = document.getElementById("stepBack"), emailEl = document.getElementById("em"), recap = document.getElementById("recap");
 let cur = 1;
@@ -133,10 +134,10 @@ form.addEventListener("submit", async (e) => {
   if (!need) { goTo(1); note.textContent = "Please choose what you need."; return; }
   if (!size) { goTo(2); note.textContent = "Please choose the project size."; return; }
   if (!emailEl.checkValidity()) { emailEl.setAttribute("aria-invalid", "true"); note.textContent = "Please enter a valid email address."; emailEl.focus(); return; }
-  const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = form.dataset.endpoint.trim(), email = emailEl.value.trim();
+  const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || "").trim(), email = emailEl.value.trim();
+  if (!endpoint) { form.submit(); return; }
   s.disabled = true; s.textContent = "Sending…"; note.textContent = "";
   try {
-    if (!endpoint) throw new Error("no endpoint");
     const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ "Form": "Project enquiry", "Service needed": need, "Project size": size, "Email": email, "Submitted on": new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }), _subject: `New project enquiry: ${need} (${size})`, _template: "table", _captcha: "false", _replyto: email }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !(d.success === true || d.success === "true")) throw new Error("send failed");
@@ -146,6 +147,7 @@ form.addEventListener("submit", async (e) => {
   } catch { LychoRocket.reset(); note.textContent = "We couldn’t send your request right now. Please try again, or email us at info@lycho.in."; }
   s.disabled = false; s.textContent = label;
 });
+}
 
 // Apple-style: pinned word-by-word statement + hero parallax
 const stmt = document.querySelector(".stmt"), sp = stmt && stmt.querySelector("p");

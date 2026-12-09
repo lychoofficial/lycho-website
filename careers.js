@@ -33,7 +33,8 @@
       note.textContent = bad.type === "checkbox" ? "Please accept the Terms & Conditions to submit your application." : bad.type === "file" ? "Please attach your resume (PDF, DOC or DOCX, up to 5 MB)." : bad.name === "mobile" ? "Please enter a valid mobile number." : "Please fill in all fields correctly.";
       bad.focus(); return;
     }
-    const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = form.dataset.endpoint.trim();
+    const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || "").trim();
+    if (!endpoint) { form.submit(); return; }
     const first = form.elements.first_name.value.trim(), role = form.elements.position.value;
     s.disabled = true; s.textContent = "Submitting…"; note.textContent = "";
     try {

@@ -14,9 +14,17 @@ export default async function handler(req, res) {
       body: JSON.stringify(req.body)
     });
 
-    const data = await response.json().catch(() => ({}));
+    const text = await response.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { success: false, message: text };
+    }
+
     return res.status(response.status).json(data);
   } catch (error) {
+    console.error('API Error:', error);
     return res.status(500).json({ success: false, message: 'Internal server error' });
   }
 }

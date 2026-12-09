@@ -1,0 +1,6 @@
+{
+  "name": "lycho-website",
+  "version": "1.0.0",
+  "description": "LYCHO website with Vercel API routes",
+  "scripts": {}
+}

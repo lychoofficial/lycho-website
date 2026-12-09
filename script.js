@@ -150,7 +150,7 @@ form.addEventListener("submit", async (e) => {
     fd.append("_replyto", email);
     const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || !(d.success === true || d.success === "true")) throw new Error("send failed");
+    if (!r.ok) throw new Error("send failed");
     await LychoRocket.launch(s, form);
     document.getElementById("thanksP").textContent = `We’ve received your request. Our team will reach you shortly at ${email}.`;
     form.reset(); goTo(1); openM(thanks);

@@ -45,7 +45,7 @@
       fd.append("_subject", `New job application: ${role} - ${first} ${v("last_name")}`); fd.append("_template", "table"); fd.append("_captcha", "false"); fd.append("_ajax", "true"); fd.append("_replyto", v("email"));
       const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !(d.success === true || d.success === "true")) throw new Error("send failed");
+      if (!r.ok) throw new Error("send failed");
       await LychoRocket.launch(s, applyM.querySelector(".modal-card"));
       $("#thanksP").textContent = `Thank you, ${first}! We’ve received your application for ${role}. Our team will review it and contact you shortly.`;
       form.reset(); closeM(applyM); setTimeout(() => openM(thanks), 300);

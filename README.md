@@ -51,11 +51,6 @@ We choose the right tool for each problem rather than forcing one stack.
 Tell us what you need in three quick steps on our website: what you need (website, AI application, redesign, automation or something else), how big the project is, and your email. Our team will get back to you.
 
 ## Careers
-We are hiring for:
-- **AI/ML Engineer**, fresher
-- **Data Scientist**, 2 years experience
-- **Data Analyst**, 1–2 years experience
-
 Apply through the Careers page on our website. We welcome applications from people of all backgrounds.
 
 ## Contact

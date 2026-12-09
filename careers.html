@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05060f"><title>Careers — LYCHO</title><meta name="description" content="Join LYCHO. We are looking for curious, hands-on people in AI engineering, web development, design and business.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2305060f%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2734%27 font-family=%27Arial%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27%236366f1%27%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=10"><link rel="stylesheet" href="legal.css?v=10"></head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html#home" aria-label="LYCHO home"><img class="brand-mark" src="assets/lycho-mark.png" alt="" width="155" height="192"><span class="brand-name">LYCHO</span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <nav id="nav" class="main-nav" aria-label="Main navigation">
+    <a href="index.html#about">About</a><a href="index.html#solutions">Solutions</a><a href="index.html#technology">Technology</a><a href="index.html#why">Why LYCHO</a>
+    <a href="index.html#contact" class="nav-cta">Talk to our team</a>
+  </nav>
+</header>
+<main>
+<section class="page-hero wrap"><p class="label">Careers</p><h1>Build intelligent systems with us.</h1><p class="lead">LYCHO is a young AI company. We’re looking for curious, hands-on people who like turning real business problems into working software.</p>
+<div class="hero-cta"><a class="btn btn-primary" href="#positions">View open positions</a></div></section>
+<section class="cr wrap"><h2>What we care about</h2><div class="cards three"><article class="card"><h3>Real problems</h3><p>We build for real businesses, so the work always has a purpose.</p></article><article class="card"><h3>Keep learning</h3><p>AI moves quickly. We value curiosity and trying new ideas.</p></article><article class="card"><h3>Respect for people</h3><p>Honest, clear communication with each other and with clients.</p></article></div></section>
+<section class="cr wrap" id="positions"><h2>Open positions</h2><p class="sub">Choose a role to apply. It only takes a minute.</p><div class="jobs"><article class="card job" tabindex="0" role="button" data-title="AI/ML Engineer (Fresher)" aria-label="Apply for AI/ML Engineer, Fresher"><div class="tags"><span>Fresher</span><span>Machine Learning</span></div><h3>AI/ML Engineer</h3><h4>What you’ll do</h4><ul><li>Build and test machine learning and LLM-based features with guidance from senior engineers</li><li>Clean and prepare data, train and evaluate models</li><li>Help turn working models into reliable APIs and applications</li></ul><h4>What we look for</h4><ul><li>B.E / B.Tech / M.Tech / B.Sc / MCA in Computer Science, AI, Data Science or a related field</li><li>Python and the fundamentals of machine learning</li><li>Projects or GitHub work that shows hands-on practice</li></ul><span class="apply">Apply now <i aria-hidden="true">→</i></span></article><article class="card job" tabindex="0" role="button" data-title="Data Scientist (2 years experience)" aria-label="Apply for Data Scientist, 2 years experience"><div class="tags"><span>2 years experience</span><span>Data Science</span></div><h3>Data Scientist</h3><h4>What you’ll do</h4><ul><li>Turn business problems into data problems and choose the right approach</li><li>Build, evaluate and deploy predictive models</li><li>Explain findings clearly to non-technical teammates and clients</li></ul><h4>What we look for</h4><ul><li>About 2 years of hands-on experience in data science or machine learning</li><li>Python, SQL, statistics and libraries such as scikit-learn</li><li>Experience with LLMs or RAG is a plus</li></ul><span class="apply">Apply now <i aria-hidden="true">→</i></span></article><article class="card job" tabindex="0" role="button" data-title="Data Analyst (1–2 years experience)" aria-label="Apply for Data Analyst, 1–2 years experience"><div class="tags"><span>1–2 years experience</span><span>Analytics</span></div><h3>Data Analyst</h3><h4>What you’ll do</h4><ul><li>Collect, clean and analyse data from different sources</li><li>Write SQL queries and build clear dashboards and reports</li><li>Present insights that help teams make decisions</li></ul><h4>What we look for</h4><ul><li>1–2 years of experience in data analysis or business intelligence</li><li>Strong SQL and Excel, plus a BI tool such as Power BI or Tableau</li><li>Basic Python is a plus</li></ul><span class="apply">Apply now <i aria-hidden="true">→</i></span></article></div></section>
+<section class="cr wrap"><div class="apply-card"><div><h2>How hiring works</h2>
+<ol class="c-steps"><li><b>01</b>Pick a role and fill in the short application form</li><li><b>02</b>Our team reviews your profile and resume</li><li><b>03</b>If it looks like a fit, we get in touch</li></ol>
+<p class="note">We welcome applications from people of all backgrounds. By applying you agree that we may keep your details to consider you for roles, as described in our <a href="privacy.html">Privacy Policy</a>.</p></div></div></section>
+</main>
+<div class="modal" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyTitle" hidden><div class="modal-card wide applybox"><button class="x" type="button" data-close aria-label="Close">×</button><p class="label">Apply for</p><h3 id="applyTitle"></h3>
+<form id="applyForm" class="af" data-endpoint="/api/submit" novalidate>
+<input type="hidden" name="position" id="position">
+<div class="g2"><label>First name<input name="first_name" autocomplete="given-name" required data-focus></label><label>Last name<input name="last_name" autocomplete="family-name" required></label></div>
+<div class="g2"><label>Mobile number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label></div>
+<div class="g2"><label>Degree<input name="degree" list="degrees" placeholder="e.g. B.Tech" required><datalist id="degrees"><option value="B.E"><option value="B.Tech"><option value="B.Sc"><option value="BCA"><option value="M.E"><option value="M.Tech"><option value="M.Sc"><option value="MCA"><option value="MBA"></datalist></label><label>Specialization<input name="specialization" placeholder="e.g. Artificial Intelligence" required></label></div>
+<label>College / University<input name="college" autocomplete="organization" required></label>
+<div class="g3"><label>District<input name="district" required></label><label>State<input name="state" autocomplete="address-level1" required></label><label>Country<input name="country" autocomplete="country-name" required></label></div>
+<label>Resume<input type="file" name="resume" accept=".pdf,.doc,.docx" required><small>PDF, DOC or DOCX, up to 5 MB</small></label>
+<label class="agree"><input type="checkbox" name="terms" required><span>I have read and accept the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<button class="btn btn-primary" type="submit">Submit application</button>
+<p id="applyNote" class="note" role="status" aria-live="polite"></p></form></div></div>
+<div class="modal" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanksT" hidden><div class="modal-card"><div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 id="thanksT">Application submitted!</h3><p id="thanksP">Our team will review your application and contact you shortly.</p><button class="btn btn-primary" type="button" data-close data-focus>Done</button></div></div>
+<footer class="footer"><div class="wrap">
+  <div class="f-grid">
+    <div><a class="logo" href="index.html#home" aria-label="LYCHO home"><img class="brand-mark" src="assets/lycho-mark.png" alt="" width="155" height="192"><span class="brand-name">LYCHO</span></a><p class="f-tag">Intelligence that moves business forward.</p></div>
+    <div><h4>Navigate</h4><a href="index.html#about">About</a><a href="index.html#technology">Technology</a><a href="index.html#why">Why LYCHO</a><a href="careers.html">Careers</a></div>
+    <div><h4>Solutions</h4><a href="index.html#solutions">Automation</a><a href="index.html#solutions">AI agents</a><a href="index.html#solutions">Generative AI</a><a href="index.html#solutions">Analytics</a></div>
+    <div><h4>Contact</h4><a href="mailto:info@lycho.in">info@lycho.in</a><a href="mailto:support@lycho.in">support@lycho.in</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div>
+  </div>
+  <div class="f-bottom"><span>© <span id="year"></span> LYCHO. All rights reserved.</span></div>
+</div></footer>
+<script src="nav.js?v=10"></script>
+<script src="rocket.js?v=10"></script>
+<script src="careers.js?v=10"></script>
+</body></html>

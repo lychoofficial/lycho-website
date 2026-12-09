@@ -134,11 +134,10 @@ form.addEventListener("submit", async (e) => {
   if (!need) { goTo(1); note.textContent = "Please choose what you need."; return; }
   if (!size) { goTo(2); note.textContent = "Please choose the project size."; return; }
   if (!emailEl.checkValidity()) { emailEl.setAttribute("aria-invalid", "true"); note.textContent = "Please enter a valid email address."; emailEl.focus(); return; }
-  const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || "").trim(), email = emailEl.value.trim();
-  if (!endpoint) { form.submit(); return; }
+  const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || form.action).trim(), email = emailEl.value.trim();
   s.disabled = true; s.textContent = "Sending…"; note.textContent = "";
   try {
-    const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ "Form": "Project enquiry", "Service needed": need, "Project size": size, "Email": email, "Submitted on": new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }), _subject: `New project enquiry: ${need} (${size})`, _template: "table", _captcha: "false", _replyto: email }) });
+    const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ "Form": "Project enquiry", "Service needed": need, "Project size": size, "Email": email, "Submitted on": new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }), _subject: `New project enquiry: ${need} (${size})`, _template: "table", _captcha: "false", _ajax: "true", _replyto: email }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !(d.success === true || d.success === "true")) throw new Error("send failed");
     await LychoRocket.launch(s, form);

@@ -33,8 +33,7 @@
       note.textContent = bad.type === "checkbox" ? "Please accept the Terms & Conditions to submit your application." : bad.type === "file" ? "Please attach your resume (PDF, DOC or DOCX, up to 5 MB)." : bad.name === "mobile" ? "Please enter a valid mobile number." : "Please fill in all fields correctly.";
       bad.focus(); return;
     }
-    const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || "").trim();
-    if (!endpoint) { form.submit(); return; }
+    const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || form.action).trim();
     const first = form.elements.first_name.value.trim(), role = form.elements.position.value;
     s.disabled = true; s.textContent = "Submitting…"; note.textContent = "";
     try {
@@ -43,7 +42,7 @@
       fd.append("Resume", form.elements.resume.files[0]);
       fd.append("Terms accepted", "Yes (Terms & Conditions and Privacy Policy)");
       fd.append("Submitted on", new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }));
-      fd.append("_subject", `New job application: ${role} - ${first} ${v("last_name")}`); fd.append("_template", "table"); fd.append("_captcha", "false"); fd.append("_replyto", v("email"));
+      fd.append("_subject", `New job application: ${role} - ${first} ${v("last_name")}`); fd.append("_template", "table"); fd.append("_captcha", "false"); fd.append("_ajax", "true"); fd.append("_replyto", v("email"));
       const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !(d.success === true || d.success === "true")) throw new Error("send failed");

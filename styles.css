@@ -85,13 +85,80 @@ h2{font-size:clamp(1.8rem,5.5vw,3rem);max-width:760px;margin-bottom:16px}
 .footer p{font-size:14px}
 .f-bottom{display:flex;flex-direction:column;gap:6px;font-size:13px;border-top:1px solid var(--line);padding-top:20px}@media(max-width:639px){.f-grid{grid-template-columns:1fr;gap:24px}.footer a{padding:4px 0}}
 
-/* Loading Animation */
-.load{display:flex;border-radius:50%;flex-direction:row;justify-content:center;padding:20px 0}
-.load .progress{width:2em;height:2em;margin:0.4em;transform:scale(0);border-radius:50%;background:rgb(255,255,255);animation:loading_492 1.2s ease-in-out infinite;animation-delay:0s}
-@keyframes loading_492{0%,100%{transform:scale(0);opacity:0.3}50%{transform:scale(1);opacity:1}}
-.load .progress:nth-child(2){animation-delay:0.2s}
-.load .progress:nth-child(3){animation-delay:0.4s}
 .js .reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .8s,transform .8s,filter .8s}
+
+/* Diamond Loading Animation */
+.load{display:flex;justify-content:center;align-items:center;padding:30px 0}
+.diamond-loader {
+  --size: 15vmin;
+  --duration: 4s;
+  --direction: 1;
+  --pull: -1.25;
+  perspective: 30rem;
+  display: grid;
+  grid-template-areas: "loader";
+  place-items: center;
+  inline-size: var(--size);
+  aspect-ratio: 1;
+  animation: spin var(--duration) ease-in-out infinite;
+}
+
+.diamond-loader > div {
+  --radius: calc(var(--size) / 2);
+  --deg: calc(var(--i) * (360deg / 12));
+  --hs: 225 100%;
+  --transform-start: translate3d(
+      calc(cos(var(--deg)) * var(--radius)),
+      calc(sin(var(--deg)) * var(--radius)),
+      0
+    )
+    rotate(calc(var(--deg)));
+  grid-area: loader;
+  background-color: hsl(var(--hs) var(--l, 60%));
+  inline-size: calc(var(--size) / 4);
+  aspect-ratio: 1;
+  clip-path: polygon(25% 25%, 100% 50%, 25% 75%, 0% 50%);
+  transform: var(--transform-start);
+  transform-style: preserve-3d;
+  animation: diamonds var(--duration) cubic-bezier(0.87, 0, 0.13, 1) infinite;
+}
+
+.diamond-loader .layer-2 {
+  --size: 30vmin;
+  --direction: -1;
+  --l: 70%;
+}
+
+.diamond-loader .layer-3 {
+  --size: 55vmin;
+  --pull: -1.125;
+  --l: 80%;
+}
+
+@keyframes spin {
+  0%, 25% { transform: scaleX(var(--direction)) rotate(0); }
+  75%, 100% { transform: scaleX(var(--direction)) rotate(1turn); }
+}
+
+@keyframes diamonds {
+  0%, 20% { transform: var(--transform-start); }
+  50% {
+    clip-path: polygon(75% 25%, 100% 50%, 75% 75%, 0% 50%);
+    transform: translate3d(
+        calc(cos(var(--deg)) * var(--radius) * var(--pull)),
+        calc(sin(var(--deg)) * var(--radius) * var(--pull)),
+        5rem
+      )
+      rotate(calc(var(--deg) + 90deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diamond-loader, .diamond-loader > div { animation: none; }
+}
+@media (max-width: 639px) {
+  .diamond-loader { --size: 10vmin; }
+}
 .js .reveal.in{opacity:1;transform:none;filter:none}
 @media(min-width:640px){.actions{flex-direction:row;justify-content:center;max-width:none}.three{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.f-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:900px){

@@ -88,7 +88,7 @@ h2{font-size:clamp(1.8rem,5.5vw,3rem);max-width:760px;margin-bottom:16px}
 .js .reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .8s,transform .8s,filter .8s}
 
 /* Diamond Loading Animation */
-.load{display:flex;justify-content:center;align-items:center;padding:30px 0;background:rgba(5,6,15,.9);border-radius:16px;margin-top:10px}
+.load{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;align-items:center;background:rgba(5,6,15,.95)}
 .diamond-loader {
   --size: 15vmin;
   --duration: 4s;

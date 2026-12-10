@@ -86,7 +86,7 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) draw(); });
 init(); draw();
 
-// Modals (success + solution details), 3D rocket launch, three-question form
+// Modals (success + solution details), three-question form
 const form = document.getElementById("contactForm"), note = document.getElementById("formNote");
 let lastFocus = null;
 const openM = (m) => {
@@ -112,7 +112,7 @@ document.querySelectorAll(".card[data-problem]").forEach((c) => {
   c.addEventListener("click", () => showDetail(c));
   c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showDetail(c); } });
 });
-// 3D rocket launch, blast and confirmation
+// Solution cards: click anywhere on a card to see its problem and value
 const thanks = document.getElementById("thanks");
 if (form) {
 const steps = [...form.querySelectorAll(".step")], fill = document.getElementById("barFill"), lbl = document.getElementById("stpLabel");

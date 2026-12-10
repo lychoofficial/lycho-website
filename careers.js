@@ -35,7 +35,8 @@
     }
     const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || form.action).trim();
     const first = form.elements.first_name.value.trim(), role = form.elements.position.value;
-    s.disabled = true; s.textContent = "Submitting…"; note.textContent = "";
+    const loader = document.getElementById("applyLoader");
+    s.disabled = true; s.textContent = "Submitting…"; note.textContent = ""; loader.hidden = false;
     try {
       const v = (n) => form.elements[n].value.trim(), fd = new FormData();
       [["Form", "Job application"], ["Position applied for", role], ["First name", v("first_name")], ["Last name", v("last_name")], ["Mobile number", v("mobile")], ["Email", v("email")], ["Degree", v("degree")], ["Specialization", v("specialization")], ["College / University", v("college")], ["District", v("district")], ["State", v("state")], ["Country", v("country")]].forEach(([k, val]) => fd.append(k, val));
@@ -47,9 +48,9 @@
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error("send failed");
       
-      $("#thanksP").textContent = `Thank you, ${first}! We’ve received your application for ${role}. Our team will review it and contact you shortly.`;
-      form.reset(); closeM(applyM); setTimeout(() => openM(thanks), 300);
-    } catch {  note.textContent = "We couldn’t submit your application right now. Please try again in a moment."; }
+      $("#thanksP").textContent = `Thank you, ${first}! We've received your application for ${role}. Our team will review it and contact you shortly.`;
+      form.reset(); loader.hidden = true; closeM(applyM); setTimeout(() => openM(thanks), 300);
+    } catch {  note.textContent = "We couldn't submit your application right now. Please try again in a moment."; loader.hidden = true; }
     s.disabled = false; s.textContent = label;
   });
 })();

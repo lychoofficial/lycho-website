@@ -135,7 +135,8 @@ form.addEventListener("submit", async (e) => {
   if (!size) { goTo(2); note.textContent = "Please choose the project size."; return; }
   if (!emailEl.checkValidity()) { emailEl.setAttribute("aria-invalid", "true"); note.textContent = "Please enter a valid email address."; emailEl.focus(); return; }
   const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || form.action).trim(), email = emailEl.value.trim();
-  s.disabled = true; s.textContent = "Sending…"; note.textContent = "";
+  const loader = document.getElementById("formLoader");
+  s.disabled = true; s.textContent = "Sending…"; note.textContent = ""; loader.hidden = false;
   try {
     const fd = new FormData();
     fd.append("Form", "Project enquiry");
@@ -151,9 +152,9 @@ form.addEventListener("submit", async (e) => {
     const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error("send failed");
-    document.getElementById("thanksP").textContent = `We’ve received your request. Our team will reach you shortly at ${email}.`;
-    form.reset(); goTo(1); openM(thanks);
-  } catch {  note.textContent = "We couldn’t send your request right now. Please try again, or email us at info@lycho.in."; }
+    document.getElementById("thanksP").textContent = `We've received your request. Our team will reach you shortly at ${email}.`;
+    form.reset(); goTo(1); loader.hidden = true; openM(thanks);
+  } catch {  note.textContent = "We couldn't send your request right now. Please try again, or email us at info@lycho.in."; loader.hidden = true; }
   s.disabled = false; s.textContent = label;
 });
 }

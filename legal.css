@@ -313,10 +313,3 @@
 .agree-wrapper{display:flex;align-items:flex-start;gap:12px}
 .agree-text{font:400 14px/1.5 DM Sans,sans-serif;color:#c7cde6}
 .agree-text a{color:#22d3ee;text-decoration:underline}
-
-/* Loading Animation */
-.load{display:flex;border-radius:50%;flex-direction:row;justify-content:center;padding:20px 0}
-.load .progress{width:2em;height:2em;margin:0.4em;scale:0;border-radius:50%;background:rgb(255,255,255);animation:loading_492 2s ease infinite;animation-delay:1s}
-@keyframes loading_492{50%{scale:1}}
-.load .progress:nth-child(2){animation-delay:1.3s}
-.load .progress:nth-child(3){animation-delay:1.7s}

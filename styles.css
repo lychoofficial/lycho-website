@@ -88,7 +88,7 @@ h2{font-size:clamp(1.8rem,5.5vw,3rem);max-width:760px;margin-bottom:16px}
 .js .reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .8s,transform .8s,filter .8s}
 
 /* Diamond Loading Animation */
-.load{display:flex;justify-content:center;align-items:center;padding:30px 0}
+.load{display:flex;justify-content:center;align-items:center;padding:30px 0;background:rgba(5,6,15,.9);border-radius:16px;margin-top:10px}
 .diamond-loader {
   --size: 15vmin;
   --duration: 4s;
@@ -106,7 +106,7 @@ h2{font-size:clamp(1.8rem,5.5vw,3rem);max-width:760px;margin-bottom:16px}
 .diamond-loader > div {
   --radius: calc(var(--size) / 2);
   --deg: calc(var(--i) * (360deg / 12));
-  --hs: 225 100%;
+  --hs: 250 100%;
   --transform-start: translate3d(
       calc(cos(var(--deg)) * var(--radius)),
       calc(sin(var(--deg)) * var(--radius)),
@@ -121,18 +121,21 @@ h2{font-size:clamp(1.8rem,5.5vw,3rem);max-width:760px;margin-bottom:16px}
   transform: var(--transform-start);
   transform-style: preserve-3d;
   animation: diamonds var(--duration) cubic-bezier(0.87, 0, 0.13, 1) infinite;
+  box-shadow: 0 0 10px rgba(99,102,241,0.5);
 }
 
 .diamond-loader .layer-2 {
   --size: 30vmin;
   --direction: -1;
   --l: 70%;
+  --hs: 280 100%;
 }
 
 .diamond-loader .layer-3 {
   --size: 55vmin;
   --pull: -1.125;
   --l: 80%;
+  --hs: 190 100%;
 }
 
 @keyframes spin {

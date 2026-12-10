@@ -46,10 +46,10 @@
       const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error("send failed");
-      await LychoRocket.launch(s, applyM.querySelector(".modal-card"));
+      
       $("#thanksP").textContent = `Thank you, ${first}! We’ve received your application for ${role}. Our team will review it and contact you shortly.`;
       form.reset(); closeM(applyM); setTimeout(() => openM(thanks), 300);
-    } catch { LychoRocket.reset(); note.textContent = "We couldn’t submit your application right now. Please try again in a moment."; }
+    } catch {  note.textContent = "We couldn’t submit your application right now. Please try again in a moment."; }
     s.disabled = false; s.textContent = label;
   });
 })();

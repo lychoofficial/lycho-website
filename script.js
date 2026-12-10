@@ -151,10 +151,9 @@ form.addEventListener("submit", async (e) => {
     const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error("send failed");
-    await LychoRocket.launch(s, form);
     document.getElementById("thanksP").textContent = `We’ve received your request. Our team will reach you shortly at ${email}.`;
     form.reset(); goTo(1); openM(thanks);
-  } catch { LychoRocket.reset(); note.textContent = "We couldn’t send your request right now. Please try again, or email us at info@lycho.in."; }
+  } catch {  note.textContent = "We couldn’t send your request right now. Please try again, or email us at info@lycho.in."; }
   s.disabled = false; s.textContent = label;
 });
 }

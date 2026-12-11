@@ -50,7 +50,7 @@
       
       $("#thanksP").textContent = `Thank you, ${first}! We've received your application for ${role}. Our team will review it and contact you shortly.`;
       form.reset(); loader.hidden = true; closeM(applyM); setTimeout(() => openM(thanks), 300);
-    } catch {  note.textContent = "We couldn't submit your application right now. Please try again in a moment."; loader.hidden = true; }
+    } catch {  note.textContent = "We couldn't submit your application right now. Please try again in a moment or email info@lycho.in."; loader.hidden = true; }
     s.disabled = false; s.textContent = label;
   });
 })();

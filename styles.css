@@ -40,8 +40,8 @@ footer .brand img{width:60px;height:60px}
 .btn:hover{background:var(--rind);border-color:var(--rind);color:#fff}
 .btn.ghost{background:none;color:var(--bone);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--bone);background:none;color:var(--bone)}
-.menu{display:none;background:none;border:none;padding:0;width:1.5rem;height:1.1rem;cursor:pointer;position:relative}
-.menu span{position:absolute;left:0;width:100%;height:1.5px;background:var(--bone);transition:background .25s var(--ease),transform .25s var(--ease)}
+.menu{display:none;background:none;border:none;padding:0;width:1.3rem;height:1rem;cursor:pointer;position:relative}
+.menu span{position:absolute;left:0;width:100%;height:1.2px;background:var(--bone);transition:background .25s var(--ease),transform .25s var(--ease)}
 .menu span:nth-child(1){top:0}
 .menu span:nth-child(2){top:50%;transform:translateY(-50%)}
 .menu span:nth-child(3){bottom:0}

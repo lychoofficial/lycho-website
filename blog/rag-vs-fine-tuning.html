@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYCHO</title>
+<meta name="description" content="Two common ways to make a language model useful for your business solve different problems. Here is how to choose.">
+<meta name="theme-color" content="#0d0b0c">
+<link rel="canonical" href="https://lycho.in/blog/rag-vs-fine-tuning">
+<meta property="og:type" content="article"><meta property="og:title" content="LYCHO"><meta property="og:description" content="Two common ways to make a language model useful for your business solve different problems. Here is how to choose."><meta property="og:url" content="https://lycho.in/blog/rag-vs-fine-tuning">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-black.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RAG or fine-tuning: which should you start with?", "datePublished": "2026-12-15", "author": {"@type": "Organization", "name": "LYCHO"}, "publisher": {"@type": "Organization", "name": "LYCHO", "logo": {"@type": "ImageObject", "url": "https://lycho.in/assets/lycho-mark.png"}}, "mainEntityOfPage": "https://lycho.in/blog/rag-vs-fine-tuning"}</script>
+<!-- KEEP: paste your existing Google Analytics 4 snippet here, unchanged. -->
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/#home" aria-label="LYCHO home"><img src="/assets/lycho-mark.png" width="36" height="36" alt=""><span class="wm">LYCHO</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a class="l" href="/#about">About</a></li>
+      <li><a class="l" href="/#solutions">Solutions</a></li>
+      <li><a class="l" href="/#technology">Technology</a></li>
+      <li><a class="l" href="/#why">Why LYCHO</a></li>
+      <li><a class="l" href="/careers">Careers</a></li>
+      <li><a class="btn" href="/#contact">Talk to our team</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+  <div class="doc-head"><div class="wrap"><div class="post"><a class="back-link" href="/blog">&larr; All posts</a><div class="post-meta"><span>LYCHO Team</span><span>December 15, 2026</span><span>5 min read</span></div><h1 class="pg-title">RAG or fine-tuning: which should you start with?</h1><p class="lede">Two common ways to make a language model useful for your business solve different problems. Here is how to choose.</p></div></div></div>
+  <div class="wrap doc-wrap"><article class="post"><h2>Two approaches, two different jobs</h2><p>Teams building with large language models usually reach the same fork: should the model be given your documents at the moment a question is asked, or should it be trained further on your examples? The first approach is called retrieval-augmented generation, or RAG. The second is fine-tuning. They solve different problems, and mixing them up is a common source of wasted effort.</p><h2>What each approach does</h2><p><b>RAG</b> adds a search step. When a question arrives, the system looks through your documents, picks the passages that seem relevant and hands them to the model together with the question. The model answers using that material.</p><p><b>Fine-tuning</b> continues the model&rsquo;s training on examples of inputs and the outputs you want. It changes how the model behaves, such as its tone, its output format or how it handles a narrow task.</p><h2>When RAG is usually the better first step</h2><ul><li>Answers must reflect your own, current or private information, such as policies, product documentation or contracts.</li><li>The content changes often. With RAG you update the documents; you do not retrain anything.</li><li>People need to see where an answer came from so they can check it.</li><li>Different people are allowed to see different documents. Retrieval can respect those permissions.</li></ul><h2>When fine-tuning helps</h2><ul><li>You need a consistent tone, structure or format in every answer.</li><li>There is a narrow, repeated task, such as classifying messages or extracting fields in a fixed layout, and you have good examples of correct results.</li><li>You want shorter prompts or faster responses for a stable task.</li></ul><p>Fine-tuning is not a dependable way to teach a model facts that change. For that, retrieval is usually the better tool.</p><h2>A sensible order to try things</h2><ol><li>Start with a clear prompt and the base model.</li><li>If the answers need your own information, add retrieval.</li><li>Build a test set of real questions with the answers you expect, and measure.</li><li>Consider fine-tuning only if the measurements show a gap in behaviour that prompting and retrieval do not close.</li></ol><p>Many production systems combine the two: retrieval supplies the facts and a tuned model shapes how the answer is written.</p><h2>Mistakes to avoid</h2><ul><li>Skipping evaluation, so nobody can say whether a change made things better.</li><li>Indexing messy or outdated documents. Retrieval can only be as good as the sources behind it.</li><li>Ignoring access rules, so the system shows people documents they should not see.</li><li>Treating either approach as a one-off project. Both need maintenance as your content and needs change.</li></ul>
+    <div class="cta-box"><p>Thinking about an AI or automation project? Tell us what you are trying to achieve and we will reply by email.</p><a class="btn" href="/#contact">Talk to our team</a></div>
+    <h2>Keep reading</h2><ul><li><a href="/blog/where-ai-automation-pays-off">Where AI automation pays off, and where it does not</a></li><li><a href="/blog/questions-before-ai-project">Seven questions to ask before starting an AI project</a></li></ul></article></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="/#home"><img src="/assets/lycho-mark.png" width="60" height="60" alt=""><span class="wm">LYCHO</span></a>
+        <p class="blurb">Intelligence that moves business forward.</p>
+        <ul class="reach"><li><a href="mailto:support@lycho.in">support@lycho.in</a></li><li><address>Erode, Tamil Nadu, India – 638455</address></li></ul></div>
+      <nav aria-label="Company"><h4>Company</h4><ul>
+        <li><a href="/#about">About</a></li><li><a href="/#technology">Technology</a></li><li><a href="/#why">Why LYCHO</a></li><li><a href="/careers">Careers</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+      <nav aria-label="Information"><h4>Information</h4><ul>
+        <li><a href="/blog">Blog</a></li><li><a href="/post-guidelines">Post Guidelines</a></li><li><a href="/feedback">Give feedback</a></li><li><a href="/report-bug">Report bug</a></li><li><a href="/faq">FAQ</a></li></ul></nav>
+      <nav aria-label="Legal"><h4>Legal</h4><ul>
+        <li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms &amp; Conditions</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/responsible-ai">Responsible AI</a></li><li><a href="/accessibility">Accessibility</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span id="yr">2026</span> LYCHO. All rights reserved.</span>
+      <nav aria-label="Legal links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="#top" id="top-link">Back to top &uarr;</a></nav></div>
+  </div>
+</footer>
+<script src="/menu.js" defer></script>
+<script src="/bg.js" defer></script>
+</body>
+</html>

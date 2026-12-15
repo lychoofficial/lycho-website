@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYCHO</title>
+<meta name="description" content="Report a bug on the LYCHO website.">
+<meta name="theme-color" content="#0d0b0c">
+<link rel="canonical" href="https://lycho.in/report-bug">
+<meta property="og:type" content="website"><meta property="og:title" content="LYCHO"><meta property="og:description" content="Report a bug on the LYCHO website."><meta property="og:url" content="https://lycho.in/report-bug">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-black.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPVNSFN5SE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YPVNSFN5SE');
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/#home" aria-label="LYCHO home"><img src="/assets/lycho-mark.png" width="36" height="36" alt=""><span class="wm">LYCHO</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a class="l" href="/#about">About</a></li>
+      <li><a class="l" href="/#solutions">Solutions</a></li>
+      <li><a class="l" href="/#technology">Technology</a></li>
+      <li><a class="l" href="/#why">Why LYCHO</a></li>
+      <li><a class="l" href="/careers">Careers</a></li>
+      <li><a class="btn" href="/#contact">Talk to our team</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+  <div class="doc-head"><div class="wrap"><h1>Report a bug</h1><p class="lede">Found something that is broken or confusing on the site? Tell us and we will look into it.</p></div></div>
+  <section class="s"><div class="wrap split">
+    <div class="stick"><h2>Describe the problem.</h2><p class="lede pg-lede">The more detail you give, the faster we can find and fix it.</p><ul><li>Tell us the page, what you did and what happened.</li><li>A screenshot helps a lot.</li><li>We include your browser and screen size automatically, to help us reproduce the problem.</li><li>Found a security vulnerability? Please use our contact form instead of describing it here.</li></ul></div>
+    <div class="apply-card">
+      <form id="infoForm" data-kind="bug" novalidate method="post" action="https://formsubmit.co/lycho.official@gmail.com" enctype="multipart/form-data">
+        <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="hidden" name="_subject" value="Website message">
+        <div class="progress">
+          <div class="p-top"><span id="fPLabel">Step 1 of 2</span><button type="button" class="back" id="fBack" hidden>← Back</button></div>
+          <div class="bar" role="progressbar" aria-label="Bug report progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fPFill"></i></div>
+        </div>
+        <div class="stage">
+          <fieldset data-step="1"><legend>Type of problem</legend>
+            <div class="opts">
+              <input type="radio" name="Bug Type" id="bt1" value="Layout or display problem" required><label for="bt1">Layout or display problem</label>
+              <input type="radio" name="Bug Type" id="bt2" value="Link or button not working"><label for="bt2">Link or button not working</label>
+              <input type="radio" name="Bug Type" id="bt3" value="Form problem"><label for="bt3">Form problem</label>
+              <input type="radio" name="Bug Type" id="bt4" value="Slow or crashing"><label for="bt4">Slow or crashing</label>
+              <input type="radio" name="Bug Type" id="bt5" value="Content mistake"><label for="bt5">Content mistake</label>
+              <input type="radio" name="Bug Type" id="bt6" value="Other"><label for="bt6">Other</label>
+            </div>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <div class="fgrid">
+              <div class="field"><label for="name">Name</label><input type="text" id="name" name="Name" placeholder="Your name (optional)" maxlength="80" autocomplete="name"><p class="ferr" id="e-name" role="alert"></p></div>
+              <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@example.com (optional)" maxlength="254" autocomplete="email"><p class="ferr" id="e-email" role="alert"></p></div>
+            </div>
+            <div class="field full"><label for="page">Page where it happened <b aria-hidden="true">*</b></label><input type="text" id="page" name="Page or URL" placeholder="e.g. https://lycho.in/careers" maxlength="300" required><p class="ferr" id="e-page" role="alert"></p></div>
+            <div class="field full"><label for="what">What happened? <b aria-hidden="true">*</b></label><textarea id="what" name="What Happened" placeholder="Describe the problem" minlength="10" maxlength="2000" required></textarea><p class="ferr" id="e-what" role="alert"></p></div>
+            <div class="field full"><label for="steps">Steps to reproduce</label><textarea id="steps" name="Steps to Reproduce" placeholder="1. Go to ... 2. Click ..." maxlength="2000"></textarea><p class="ferr" id="e-steps" role="alert"></p></div>
+            <div class="field full"><label for="screenshot">Screenshot (optional)</label><input type="file" id="screenshot" name="Screenshot" accept=".png,.jpg,.jpeg,.webp,.gif"><p class="hint">PNG, JPG, WEBP or GIF, up to 5 MB.</p><p class="ferr" id="e-screenshot" role="alert"></p></div>
+            <div class="field full"><label class="check" for="consent"><input type="checkbox" id="consent" name="Agreed to Privacy Policy" value="Yes" required><span>I agree to the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><p class="ferr" id="e-consent" role="alert"></p></div>
+          </fieldset>
+        </div>
+        <div id="fSubmitRow" hidden><button class="btn" type="submit">Send</button><p class="note u10">By sending this you agree to our <a href="/privacy">Privacy Policy</a>.</p></div>
+        <p id="fStatus" class="fstatus" role="status" aria-live="polite"></p>
+      </form>
+      <div id="fThanks" hidden class="thanks" role="status"><h3>Thank you</h3><p class="muted">We received your report.</p><p class="pg-btn"><a class="btn" href="/">Back to home</a></p></div>
+      <div id="fError" hidden class="thanks" role="alert"><h3>Server busy</h3><p class="muted">Please check your connection and try again later.</p><p class="pg-btn"><button class="btn" type="button" onclick="document.getElementById('fError').hidden=true;document.getElementById('infoForm').hidden=false;">Try again</button></p></div>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="/#home"><img src="/assets/lycho-mark.png" width="60" height="60" alt=""><span class="wm">LYCHO</span></a>
+        <p class="blurb">Intelligence that moves business forward.</p>
+        <ul class="reach"><li><a href="mailto:support@lycho.in">support@lycho.in</a></li><li><address>Erode, Tamil Nadu, India – 638455</address></li></ul></div>
+      <nav aria-label="Company"><h4>Company</h4><ul>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#technology">Technology</a></li>
+        <li><a href="/#why">Why LYCHO</a></li>
+        <li><a href="/careers">Careers</a></li>
+        <li><a href="/#contact">Contact</a></li></ul></nav>
+      <nav aria-label="Information"><h4>Information</h4><ul>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/post-guidelines">Post Guidelines</a></li>
+        <li><a href="/feedback">Give feedback</a></li>
+        <li><a href="/report-bug">Report bug</a></li>
+        <li><a href="/faq">FAQ</a></li></ul></nav>
+      <nav aria-label="Legal"><h4>Legal</h4><ul>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms &amp; Conditions</a></li>
+        <li><a href="/cookies">Cookie Policy</a></li>
+        <li><a href="/responsible-ai">Responsible AI</a></li>
+        <li><a href="/accessibility">Accessibility</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span id="yr">2026</span> LYCHO. All rights reserved.</span>
+      <nav aria-label="Legal links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="#top" id="top-link">Back to top &uarr;</a></nav></div>
+  </div>
+</footer>
+<script src="/menu.js" defer></script>
+<script src="/loader.js" defer></script>
+<script src="/forms.js" defer></script>
+<script src="/bg.js" defer></script>
+</body>
+</html>

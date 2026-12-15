@@ -1,56 +1,57 @@
-(() => {
-  const $ = (q) => document.querySelector(q);
-  let lastFocus = null;
-  const openM = (m) => {
-    lastFocus = document.activeElement; m.hidden = false; document.documentElement.classList.add("nos");
-    requestAnimationFrame(() => m.classList.add("show"));
-    const f = m.querySelector("[data-focus]"); if (f) f.focus({ preventScroll: true });
-  };
-  const closeM = (m) => {
-    m.classList.remove("show"); document.documentElement.classList.remove("nos");
-    setTimeout(() => { m.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, 250);
-  };
-  document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-close]")) closeM(m); }));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modal:not([hidden])").forEach(closeM); });
-  const applyM = $("#applyModal"), thanks = $("#thanks"), form = $("#applyForm"), note = $("#applyNote");
-  document.querySelectorAll(".job").forEach((card) => {
-    const open = () => { $("#applyTitle").textContent = card.dataset.title; $("#position").value = card.dataset.title; note.textContent = ""; openM(applyM); };
-    card.addEventListener("click", open);
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-  });
-  const MAX = 5 * 1024 * 1024;
-  form.addEventListener("input", (e) => { e.target.setAttribute("aria-invalid", "false"); note.textContent = ""; });
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    let bad = null;
-    form.querySelectorAll("[required]").forEach((f) => {
-      let ok = f.checkValidity();
-      if (f.name === "mobile") ok = ok && /^\+?[0-9 ()-]{8,18}$/.test(f.value.trim());
-      if (f.type === "file") { const file = f.files[0]; ok = !!file && file.size <= MAX && /\.(pdf|doc|docx)$/i.test(file.name); }
-      f.setAttribute("aria-invalid", String(!ok)); if (!ok && !bad) bad = f;
-    });
-    if (bad) {
-      note.textContent = bad.type === "checkbox" ? "Please accept the Terms & Conditions to submit your application." : bad.type === "file" ? "Please attach your resume (PDF, DOC or DOCX, up to 5 MB)." : bad.name === "mobile" ? "Please enter a valid mobile number." : "Please fill in all fields correctly.";
-      bad.focus(); return;
-    }
-    const s = form.querySelector("button[type=submit]"), label = s.textContent, endpoint = (form.dataset.endpoint || form.action).trim();
-    const first = form.elements.first_name.value.trim(), role = form.elements.position.value;
-    const loader = document.getElementById("applyLoader");
-    s.disabled = true; s.textContent = "Submitting…"; note.textContent = ""; loader.hidden = false;
-    try {
-      const v = (n) => form.elements[n].value.trim(), fd = new FormData();
-      [["Form", "Job application"], ["Position applied for", role], ["First name", v("first_name")], ["Last name", v("last_name")], ["Mobile number", v("mobile")], ["Email", v("email")], ["Degree", v("degree")], ["Specialization", v("specialization")], ["College / University", v("college")], ["District", v("district")], ["State", v("state")], ["Country", v("country")]].forEach(([k, val]) => fd.append(k, val));
-      fd.append("Resume", form.elements.resume.files[0]);
-      fd.append("Terms accepted", "Yes (Terms & Conditions and Privacy Policy)");
-      fd.append("Submitted on", new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }));
-      fd.append("_subject", `New job application: ${role} - ${first} ${v("last_name")}`); fd.append("_template", "table"); fd.append("_captcha", "false"); fd.append("_ajax", "true"); fd.append("_replyto", v("email"));
-      const r = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error("send failed");
-      
-      $("#thanksP").textContent = `Thank you, ${first}! We've received your application for ${role}. Our team will review it and contact you shortly.`;
-      form.reset(); loader.hidden = true; closeM(applyM); setTimeout(() => openM(thanks), 300);
-    } catch {  note.textContent = "We couldn't submit your application right now. Please try again in a moment or email info@lycho.in."; loader.hidden = true; }
-    s.disabled = false; s.textContent = label;
+(function(){
+  // Applications are delivered by email through FormSubmit (formsubmit.co) to this address.
+  var TO="lycho.official@gmail.com";
+  var dlg=document.getElementById("applyDialog"),form=document.getElementById("apply"),body=document.getElementById("applyBody"),thanks=document.getElementById("applyThanks");
+  var st=document.getElementById("appStatus"),btn=document.getElementById("submitBtn"),MAX=5*1024*1024;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function cooling(){try{return Date.now()-(+sessionStorage.getItem("lycho-a")||0)<30000}catch(e){return false}}
+  function stamp(){try{sessionStorage.setItem("lycho-a",Date.now())}catch(e){}}
+  // strip control characters and angle brackets from text values before they leave the browser
+  function clean(fd){var out=new FormData();fd.forEach(function(v,k){out.append(k,typeof v==="string"?v.replace(/[\u0000-\u001F\u007F<>]/g," ").trim():v)});out.append("Submitted At",new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"})+" IST");out.append("Submitted From","https://lycho.in/careers");return out}
+  function val(id){return (document.getElementById(id).value||"").trim()}
+  function err(id,msg){var e=document.getElementById("e-"+id),el=document.getElementById(id);if(e)e.textContent=msg||"";if(el){if(msg)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid")}return !msg}
+  function openFor(role){
+    form.reset();document.getElementById("country").value="India";
+    form.querySelectorAll(".ferr").forEach(function(p){p.textContent=""});
+    form.querySelectorAll("[aria-invalid]").forEach(function(x){x.removeAttribute("aria-invalid")});
+    st.textContent="";st.className="";btn.disabled=false;btn.textContent="Submit application";
+    body.hidden=false;thanks.hidden=true;
+    document.getElementById("role").value=role;
+    document.getElementById("roleName").textContent=role;
+    document.getElementById("subj").value="Job application: "+role;
+    if(!dlg.open)dlg.showModal();
+    dlg.querySelector(".modal-panel").scrollTop=0;
+    setTimeout(function(){document.getElementById("firstName").focus({preventScroll:true})},60);
+  }
+  document.querySelectorAll("[data-role]").forEach(function(b){b.addEventListener("click",function(){openFor(b.getAttribute("data-role"))})});
+  document.getElementById("closeDlg").addEventListener("click",function(){dlg.close()});
+  document.getElementById("thanksClose").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  function validate(){
+    var ok=true,first=null;
+    function chk(id,msg){var good=err(id,msg);if(!good){ok=false;if(!first)first=document.getElementById(id)}}
+    ["firstName","lastName","specialization","college","district","state","country"].forEach(function(id){chk(id,val(id)?"":"This field is required.")});
+    chk("mobile",/^\d{10,13}$/.test(val("mobile").replace(/[\s+\-()]/g,""))?"":"Enter a valid mobile number.");
+    chk("email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))?"":"Enter a valid email address.");
+    chk("degree",val("degree")?"":"Select your degree.");
+    var f=document.getElementById("resume").files[0],m="";
+    if(!f)m="Attach your resume.";
+    else if(!/\.(pdf|docx?)$/i.test(f.name))m="Use a PDF, DOC or DOCX file.";
+    else if(f.size>MAX)m="The file is larger than 5 MB.";
+    chk("resume",m);
+    chk("terms",document.getElementById("terms").checked?"":"Please accept to continue.");
+    if(first)first.focus();
+    return ok;
+  }
+  form.addEventListener("input",function(e){if(e.target.id)err(e.target.id,"")});
+  form.addEventListener("change",function(e){if(e.target.id)err(e.target.id,"")});
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();st.className="";st.textContent="";
+    if(form.elements["_honey"].value)return;
+    if(!validate())return;
+    if(cooling()){st.className="err";st.textContent="Please wait a few seconds before submitting again.";return}
+    btn.disabled=true;var L=window.LychoLoader||{show:function(){},hide:function(){return Promise.resolve()}};L.show();
+    fetch("https://formsubmit.co/"+TO,{method:"POST",body:clean(new FormData(form)),mode:"no-cors"}).then(function(){stamp()});
+    setTimeout(async function(){await L.hide();body.hidden=true;thanks.hidden=false;dlg.querySelector(".modal-panel").scrollTop=0;},3000);
   });
 })();

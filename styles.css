@@ -36,11 +36,19 @@ footer .brand img{width:60px;height:60px}
 .nav ul{display:flex;gap:2rem;list-style:none;padding:0;align-items:center}
 .nav a.l{text-decoration:none;font-size:.95rem;color:var(--ash);transition:color .2s}
 .nav a.l:hover{color:var(--bone)}
-.btn{display:inline-block;text-decoration:none;font:600 .85rem var(--sans);padding:.55rem 1.05rem;border:1px solid var(--bone);border-radius:2px;background:var(--bone);color:var(--ink);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s}
+.btn{display:inline-block;text-decoration:none;font:600 .9rem var(--sans);padding:.65rem 1.2rem;border:1px solid var(--bone);border-radius:2px;background:var(--bone);color:var(--ink);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s}
 .btn:hover{background:var(--rind);border-color:var(--rind);color:#fff}
 .btn.ghost{background:none;color:var(--bone);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--bone);background:none;color:var(--bone)}
-.menu{display:none;background:none;border:1px solid var(--line);color:var(--bone);padding:.55rem .9rem;font:500 .9rem var(--sans);border-radius:2px}
+.menu{display:none;background:none;border:none;padding:0;width:1.5rem;height:1.1rem;cursor:pointer;position:relative}
+.menu span{position:absolute;left:0;width:100%;height:1.5px;background:var(--bone);transition:background .25s var(--ease),transform .25s var(--ease)}
+.menu span:nth-child(1){top:0}
+.menu span:nth-child(2){top:50%;transform:translateY(-50%)}
+.menu span:nth-child(3){bottom:0}
+.menu:hover span{background:var(--rind-soft)}
+.menu[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg);top:50%}
+.menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg);bottom:50%}
 
 /* hero */
 .hero{position:relative;min-height:min(100svh,54rem);display:grid;align-items:center;padding:7rem 0 var(--s5);border-bottom:1px solid var(--line)}
@@ -255,8 +263,8 @@ ol.steps.reveal.in li:hover,ol.steps li:hover{background:linear-gradient(135deg,
 .intro-on .hero h1,.intro-on .hero-side{animation:none;opacity:0}
 .intro-out{display:grid;place-items:center;will-change:transform,opacity}
 .intro-inner{display:grid;justify-items:center;gap:1.8rem;transform:scale(.55)}
-.intro-logo{width:clamp(110px,18vw,160px);height:auto;aspect-ratio:1;object-fit:contain;opacity:0;transform:scale(.9)}
-.intro-word{display:flex;margin-right:-.3em;font:600 clamp(1.25rem,3vw,1.9rem)/1 var(--sans);letter-spacing:.3em;white-space:nowrap}
+.intro-logo{width:clamp(150px,24vw,200px);height:auto;aspect-ratio:1;object-fit:contain;opacity:0;transform:scale(.9)}
+.intro-word{display:flex;margin-right:-.3em;font:600 clamp(1.6rem,4vw,2.4rem)/1 var(--sans);letter-spacing:.3em;white-space:nowrap}
 .intro-word span{opacity:0;transform:translateY(12px);filter:blur(5px)}
 .intro-line{display:block;height:1px;width:min(16rem,55vw);background:linear-gradient(90deg,transparent,var(--rind),transparent);transform:scaleX(0)}
 #intro.go .intro-inner{animation:iZoom 2.3s cubic-bezier(.2,.7,.2,1) forwards}
